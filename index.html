@@ -63,6 +63,26 @@ video{width:100%;max-height:65vh;background:#3c2633;border-radius:7px;margin-top
 
 .footer{text-align:center;color:#82445f;font-size:10px;font-weight:900;letter-spacing:2px;margin-top:22px}
 @media(max-width:620px){.screen{min-height:480px;padding:18px 13px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device{border-radius:20px}.menu-grid{gap:9px}.menu-card{padding:14px 7px}.menu-card strong{font-size:8px}.section-title{font-size:11px}.topline{font-size:9px}}
+
+/* BOOK VAULT */
+.book-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;padding:18px 12px 22px;background:linear-gradient(#f9d6e4,#f4bfd2);border:3px solid #d98cab;border-radius:10px;box-shadow:inset 0 -12px 0 #c77b9c}
+.book-card{border:0;background:transparent;padding:0;color:#803d5c;text-align:center;min-width:0}
+.book-cover{height:176px;border:3px solid #8c4c68;border-radius:5px 9px 9px 5px;box-shadow:5px 5px 0 #b96f8f;display:flex;align-items:center;justify-content:center;padding:10px;position:relative;overflow:hidden;color:#fff;text-shadow:1px 2px 2px #45243a;font-family:'Press Start 2P';font-size:10px;line-height:1.8;transition:transform .18s}
+.book-card:hover .book-cover{transform:translateY(-7px) rotate(-2deg)}
+.book-cover:before{content:'';position:absolute;left:8px;top:0;bottom:0;width:4px;background:#ffffff55;border-right:1px solid #ffffff55}
+.book-card:nth-child(1) .book-cover{background:linear-gradient(145deg,#273e45,#76938a)}.book-card:nth-child(2) .book-cover{background:linear-gradient(145deg,#25445b,#a3a9b5)}.book-card:nth-child(3) .book-cover{background:linear-gradient(145deg,#b56b3d,#e6bd86)}.book-card:nth-child(4) .book-cover{background:linear-gradient(145deg,#4a526c,#c47e91)}
+.book-card strong{display:block;font-size:11px;margin-top:12px;line-height:1.4}.book-card small{display:block;color:#a36a83;font-weight:800;font-size:10px;margin-top:4px}
+.reader{margin-top:18px;background:#f4d2df;border:3px solid #9c5b78;border-radius:9px;padding:14px;box-shadow:0 5px 0 #c77b9c}
+.reader-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:900;color:#803d5c}
+.page-stage{perspective:1500px;display:grid;place-items:center;min-height:440px;padding:12px 0}
+.pdf-page{background:#fffdf7;border:1px solid #d8c9bd;box-shadow:0 7px 18px #59364a33;width:min(100%,560px);height:420px;display:grid;place-items:center;transform-origin:left center;overflow:hidden}
+.pdf-page.flipping{animation:pageFlip .42s ease-in-out}
+@keyframes pageFlip{0%{transform:rotateY(0);opacity:1}45%{transform:rotateY(-82deg);opacity:.55}100%{transform:rotateY(0);opacity:1}}
+.pdf-page canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.reader-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.reader-controls button{border:0;background:#e982aa;color:white;padding:10px 14px;border-radius:5px;font-weight:900}.reader-controls button:disabled{opacity:.4;cursor:not-allowed}
+.reader-status{text-align:center;font-size:11px;font-weight:900;color:#87445f;margin:10px 0}
+@media(max-width:620px){.book-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.book-cover{height:155px}.page-stage{min-height:320px}.pdf-page{height:320px}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -94,6 +114,7 @@ video{width:100%;max-height:65vh;background:#3c2633;border-radius:7px;margin-top
         <button class="menu-card" data-go="memories"><span class="emoji">📸</span><strong>THE MEMORIES</strong><small>A little trip down memory lane</small></button>
         <button class="menu-card" data-go="quiz"><span class="emoji">🕹️</span><strong>THE QUIZ</strong><small>Five legendary Mishu incidents</small></button>
         <button class="menu-card" data-go="surprise"><span class="emoji">🎁</span><strong>THE MINI GAME</strong><small>Ready, set, jump!</small></button>
+        <button class="menu-card" data-go="books"><span class="emoji">📚</span><strong>BOOK VAULT</strong><small>A little bookshelf for you</small></button>
       </div>
       
     </section>
@@ -132,7 +153,25 @@ video{width:100%;max-height:65vh;background:#3c2633;border-radius:7px;margin-top
       </div>
       <button class="back" data-go="home">← BACK TO MENU</button>
     </section>
-  </div></div></main>
+
+    <section id="books" class="section hidden">
+      <div class="section-title">THE BOOK VAULT</div>
+      <p class="section-intro">Pick a book, settle in, and turn the pages.</p>
+      <div class="book-shelf" id="bookShelf">
+        <button class="book-card" data-book="frankenstein"><span class="book-cover">FRANKENSTEIN</span><strong>Frankenstein</strong><small>Mary Shelley</small></button>
+        <button class="book-card" data-book="kafka"><span class="book-cover">KAFKA ON THE SHORE</span><strong>Kafka on the Shore</strong><small>Haruki Murakami</small></button>
+        <button class="book-card" data-book="suns"><span class="book-cover">A THOUSAND SPLENDID SUNS</span><strong>A Thousand Splendid Suns</strong><small>Khaled Hosseini</small></button>
+        <button class="book-card" data-book="will"><span class="book-cover">WILL GRAYSON, WILL GRAYSON</span><strong>Will Grayson, Will Grayson</strong><small>John Green &amp; David Levithan</small></button>
+      </div>
+      <div class="reader hidden" id="bookReader">
+        <div class="reader-top"><span id="readerTitle">BOOK TITLE</span><button class="close" id="closeBook">BACK TO SHELF</button></div>
+        <div class="page-stage"><div class="pdf-page" id="pdfPage"><canvas id="pdfCanvas"></canvas></div></div>
+        <div class="reader-status" id="readerStatus">Loading book...</div>
+        <div class="reader-controls"><button id="prevPage">← PREVIOUS</button><span class="tiny" id="pageNumber">PAGE 1</span><button id="nextPage">NEXT →</button></div>
+      </div>
+      <button class="back" data-go="home">← BACK TO MENU</button>
+    </section>
+</div></div></main>
   <div class="footer">MADE WITH ♥ FOR NAVYA · PRESS START TO BEGIN</div>
 </div>
 
@@ -171,7 +210,7 @@ const QUIZ_QUESTIONS = [
 // ================================================================
 
 const $ = id => document.getElementById(id);
-const sections = ["welcome","home","videos","memories","quiz","surprise"];
+const sections = ["welcome","home","videos","memories","quiz","surprise","books"];
 function show(section){sections.forEach(s=>$(s).classList.toggle("hidden",s!==section));window.scrollTo({top:0,behavior:"smooth"});}
 $("startBtn").addEventListener("click",()=>show("home"));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
@@ -456,6 +495,33 @@ renderQuestion();
  // Start in an idle state with a visible character and ground.
  ctx.clearRect(0,0,canvas.width,canvas.height);drawGround();drawPlayer();
 })();
+
+
+
+// BOOK VAULT — PDF.js canvas reader with animated page turns.
+const BOOKS={
+ frankenstein:{title:"Frankenstein · Mary Shelley",file:"books/frankenstein.pdf"},
+ kafka:{title:"Kafka on the Shore · Haruki Murakami",file:"books/kafka-on-the-shore.pdf"},
+ suns:{title:"A Thousand Splendid Suns · Khaled Hosseini",file:"books/a-thousand-splendid-suns.pdf"},
+ will:{title:"Will Grayson, Will Grayson · John Green & David Levithan",file:"books/will-grayson-will-grayson.pdf"}
+};
+let activeBook=null,pdfDoc=null,currentPage=1,renderToken=0;
+const pdfScript=document.createElement('script');pdfScript.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+pdfScript.onload=()=>{if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';};
+document.head.appendChild(pdfScript);
+async function openBook(key){
+ const book=BOOKS[key];if(!book)return;
+ $('bookShelf').classList.add('hidden');$('bookReader').classList.remove('hidden');$('readerTitle').textContent=book.title;$('readerStatus').textContent='Opening your book...';
+ activeBook=book;currentPage=1;pdfDoc=null;$('pageNumber').textContent='PAGE 1';$('prevPage').disabled=true;$('nextPage').disabled=true;
+ try{if(!window.pdfjsLib)await new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(window.pdfjsLib){clearInterval(t);resolve();}else if(++n>60){clearInterval(t);reject(new Error('Reader library could not load. Check your internet connection.'));}},150);});
+ pdfDoc=await pdfjsLib.getDocument(book.file).promise;await renderBookPage(1);
+ }catch(err){$('readerStatus').textContent='Could not open this book: '+err.message;}
+}
+async function renderBookPage(num){if(!pdfDoc)return;const token=++renderToken;const page=await pdfDoc.getPage(num);if(token!==renderToken)return;const canvas=$('pdfCanvas'),ctx=canvas.getContext('2d');const base=page.getViewport({scale:1});const scale=Math.min(1.55,540/base.width,400/base.height);const viewport=page.getViewport({scale});canvas.width=viewport.width*2;canvas.height=viewport.height*2;canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';await page.render({canvasContext:ctx,viewport:page.getViewport({scale:scale*2})}).promise;if(token!==renderToken)return;currentPage=num;$('pageNumber').textContent=`PAGE ${num} / ${pdfDoc.numPages}`;$('readerStatus').textContent='';$('prevPage').disabled=num<=1;$('nextPage').disabled=num>=pdfDoc.numPages;}
+async function turnPage(delta){if(!pdfDoc)return;const target=Math.max(1,Math.min(pdfDoc.numPages,currentPage+delta));if(target===currentPage)return;const page=$('pdfPage');page.classList.remove('flipping');void page.offsetWidth;page.classList.add('flipping');await new Promise(r=>setTimeout(r,180));await renderBookPage(target);}
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>openBook(b.dataset.book)));
+$('prevPage').addEventListener('click',()=>turnPage(-1));$('nextPage').addEventListener('click',()=>turnPage(1));
+$('closeBook').addEventListener('click',()=>{$('bookReader').classList.add('hidden');$('bookShelf').classList.remove('hidden');pdfDoc=null;activeBook=null;});
 
 </script>
 </body></html>
